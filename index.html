@@ -100,12 +100,10 @@ strong{font-weight:600;color:var(--ink)}
 @keyframes bob{50%{transform:translateY(-7px)}}
 
 /* ticker */
-.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);height:180px;overflow:hidden;background:rgba(11,18,34,.34);display:grid;gap:18px;align-content:center}
-.track{width:max-content;animation:glide 46s linear infinite}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);height:180px;overflow-x:auto;overflow-y:hidden;background:rgba(11,18,34,.34);display:grid;gap:18px;align-content:center}
+.track{width:max-content}
 .track span{gap:10px;padding-right:52px;font-size:16px;color:var(--ink)}
 .track svg,.track .tile{width:26px;height:26px;flex:none}
-@keyframes glide{to{transform:translateX(-50%)}}
-.ticker:hover .track{animation-play-state:paused}
 
 /* sections */
 .block{position:relative;padding:132px 0}
@@ -492,7 +490,7 @@ var groups=[
   function keyOf(n){for(var i=0;i<tools.length;i++){if(tools[i].n===n)return tools[i].k}return "sql"}
   function row(list){var s="";for(var i=0;i<list.length;i++){s+='<span>'+icon(keyOf(list[i]))+list[i]+'</span>'}return s}
   var a=row(names);
-  t.innerHTML='<div class="track">'+a+a+'</div>';
+  t.innerHTML='<div class="track">'+a+'</div>';
 })();
 
 /* ---------- header, menu, nav ---------- */
