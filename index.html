@@ -102,7 +102,6 @@ strong{font-weight:600;color:var(--ink)}
 /* ticker */
 .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);height:180px;overflow:hidden;background:rgba(11,18,34,.34);display:grid;gap:18px;align-content:center}
 .track{width:max-content;animation:glide 46s linear infinite}
-.track+.track{animation-direction:reverse;animation-duration:54s}
 .track span{gap:10px;padding-right:52px;font-size:16px;color:var(--ink)}
 .track svg,.track .tile{width:26px;height:26px;flex:none}
 @keyframes glide{to{transform:translateX(-50%)}}
@@ -322,7 +321,7 @@ footer a:hover{color:var(--gold)}
     <section class="hero wrap">
       <div class="copy">
         <div class="status"><b>Data Engineer</b><svg><use href="#i-pin"/></svg>Egypt · Open to work</div>
-        <h1>From raw rows<br />to <em>trusted</em> tables.</h1>
+        <h1>Messy data in. Reliable systems out. And decisions you can <em>trust</em>.</h1>
         <p class="lede">I&rsquo;m <strong>Youssef Abdelrahman</strong>, a data engineer who takes messy source data and turns it into pipelines a team can build on. Apache Spark for the heavy lifting, SQL and dbt for the model, Docker to keep it reproducible.</p>
         <div class="type"><b>&#9656;</b><span id="type">Data Engineer</span><span class="caret" aria-hidden="true"></span></div>
         <div class="actions">
@@ -451,7 +450,7 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- icons ---------- */
-var SYM={python:"python",spark:"spark",pyspark:"spark",airflow:"airflow",databricks:"databricks",docker:"docker",git:"git",github:"github",linux:"linux",pandas:"pandas",numpy:"numpy",jupyter:"jupyter",dbt:"dbt"};
+var SYM={python:"python",spark:"spark",airflow:"airflow",databricks:"databricks",docker:"docker",git:"git",github:"github",linux:"linux",pandas:"pandas",numpy:"numpy",jupyter:"jupyter",dbt:"dbt"};
 var GLYPH={sql:"i-db",aws:"i-cloud",azure:"i-cloud",pbi:"i-chart",delta:"i-delta",parquet:"i-grid",excel:"i-sheet"};
 function icon(k){var s=SYM[k]?"#b-"+SYM[k]:(GLYPH[k]?"#"+GLYPH[k]:"#i-db");return "<svg aria-hidden=\"true\"><use href=\""+s+"\"/></svg>"}
 
@@ -460,13 +459,12 @@ var tools=[
  {k:"python",n:"Python",g:0,note:"Scripting and glue code in every project: data generators, scrapers, transformations."},
  {k:"sql",n:"SQL",g:0,note:"Querying, joins and window functions, and building the tables the next step reads."},
  {k:"spark",n:"Apache Spark",g:1,note:"Distributed processing for the 10M-order e-commerce pipeline."},
- {k:"pyspark",n:"PySpark",g:1,note:"The API I use for Spark jobs: reading Parquet, joining, writing the Gold tables."},
  {k:"delta",n:"Delta Lake",g:1,note:"Table format behind the Olist pipeline on Databricks."},
  {k:"databricks",n:"Databricks",g:1,note:"Notebooks and clusters for the Olist Bronze, Silver and Gold work."},
  {k:"parquet",n:"Parquet",g:1,note:"Columnar storage for the Bronze and Silver layers."},
  {k:"airflow",n:"Airflow",g:2,note:"Scheduling and orchestration of the pipeline runs."},
  {k:"dbt",n:"dbt",g:2,note:"SQL modelling and tests for the transformation layer."},
- {k:"docker",n:"Docker",g:3,note:"Keeps the PySpark environment identical run to run."},
+ {k:"docker",n:"Docker",g:3,note:"Keeps the Spark environment identical run to run."},
  {k:"aws",n:"AWS",g:3,note:"Cloud foundations through AWS Academy; the next home for the daily scraper run."},
  {k:"azure",n:"Azure",g:3,note:"Event Hubs and Stream Analytics in the real-time traffic pipeline."},
  {k:"pbi",n:"Power BI",g:5,note:"Dashboards over the modelled tables."},
@@ -478,7 +476,7 @@ var tools=[
 ];
 var groups=[
  ["Languages & core","Python \u00b7 SQL"],
- ["Big data & processing","Apache Spark \u00b7 PySpark \u00b7 Parquet \u00b7 Delta Lake \u00b7 Databricks"],
+ ["Big data & processing","Apache Spark \u00b7 Parquet \u00b7 Delta Lake \u00b7 Databricks"],
  ["Orchestration & modelling","Airflow \u00b7 dbt \u00b7 ETL / ELT \u00b7 Data modelling \u00b7 Data warehousing \u00b7 Medallion architecture"],
  ["Cloud & tooling","AWS \u00b7 Azure Event Hubs \u00b7 Stream Analytics \u00b7 Blob Storage \u00b7 Docker \u00b7 Jupyter"],
  ["Foundations","Linux \u00b7 Git \u00b7 GitHub \u00b7 Data science basics"],
@@ -488,11 +486,11 @@ var groups=[
 /* ---------- ticker ---------- */
 (function(){
   var t=$("#ticker"); if(!t) return;
-  var names=["Python","SQL","Apache Spark","PySpark","Airflow","Databricks","Delta Lake","Parquet","Docker","dbt","AWS","Azure","Power BI","Pandas","NumPy","Jupyter","Git","Linux"];
+  var names=["Python","SQL","Apache Spark","Airflow","Databricks","Delta Lake","Parquet","Docker","dbt","AWS","Azure","Power BI","Pandas","NumPy","Jupyter","Git","Linux"];
   function keyOf(n){for(var i=0;i<tools.length;i++){if(tools[i].n===n)return tools[i].k}return "sql"}
   function row(list){var s="";for(var i=0;i<list.length;i++){s+='<span>'+icon(keyOf(list[i]))+list[i]+'</span>'}return s}
-  var a=row(names), b=row(names.slice().reverse());
-  t.innerHTML='<div class="track">'+a+a+'</div><div class="track">'+b+b+'</div>';
+  var a=row(names);
+  t.innerHTML='<div class="track">'+a+a+'</div>';
 })();
 
 /* ---------- header, menu, nav ---------- */
@@ -617,7 +615,7 @@ if("IntersectionObserver" in window){
 /* ---------- projects ---------- */
 var projects=[
  {name:"E-commerce at scale",status:"In progress",repo:"https://github.com/YousefAbdElrahman19/E-Commerce-Big-Data-Processing-Pipeline",
-  desc:"A batch pipeline that generates and processes 10 million orders with PySpark inside Docker, in Bronze, Silver and Gold layers.",
+  desc:"A batch pipeline that generates and processes 10 million orders with Spark inside Docker, in Bronze, Silver and Gold layers.",
   metrics:[{v:"10M",l:"orders"},{v:"1M",l:"customers"},{v:"3",l:"layers"}],
   nodes:[
    {t:"Generator",s:"1M customers, 100K products",info:"Synthetic orders are generated with a fixed seed and simulated skew, so every run is repeatable and the data behaves like real traffic."},
@@ -626,10 +624,10 @@ var projects=[
    {t:"Gold",s:"revenue tables",info:"Revenue is modelled per customer, product, category and country, ready to query."}
   ],
   sides:[{after:1,t:"Docker",s:"one reproducible run",y:"20%",info:"The whole job runs in a container, so the Spark environment is the same on any machine."}],
-  tags:"Python \u00b7 PySpark \u00b7 Docker \u00b7 Parquet"},
+  tags:"Python \u00b7 Spark \u00b7 Docker \u00b7 Parquet"},
 
  {name:"Olist on Databricks",status:"Bronze built",repo:"https://github.com/YousefAbdElrahman19/olist_brazilian_ecommerce_project",
-  desc:"The Olist Brazilian e-commerce dataset ingested on Databricks with PySpark and Delta Lake, on the same Bronze, Silver and Gold structure.",
+  desc:"The Olist Brazilian e-commerce dataset ingested on Databricks with Spark and Delta Lake, on the same Bronze, Silver and Gold structure.",
   metrics:[{v:"8",l:"source tables"},{v:"1",l:"shared loader"},{v:"Delta",l:"storage"}],
   nodes:[
    {t:"Source CSVs",s:"orders, items, payments\u2026",info:"Orders, items, payments, reviews, customers, sellers, products and geolocation arrive as separate files."},
@@ -638,7 +636,7 @@ var projects=[
    {t:"Silver / Gold",s:"next",info:"The modelling layers follow the same pattern as the e-commerce pipeline. Bronze is built; Silver and Gold are next."}
   ],
   sides:[],
-  tags:"Databricks \u00b7 PySpark \u00b7 Delta Lake"},
+  tags:"Databricks \u00b7 Spark \u00b7 Delta Lake"},
 
  {name:"Real-time traffic",status:"Shipped",repo:"https://github.com/YousefAbdElrahman19/Real-Time_Traffic_Analytics",
   desc:"A streaming pipeline that moves generated traffic events through Azure and shows the results in Power BI.",
